@@ -68,3 +68,32 @@ plt.xlabel('Overall Height (X5)')
 plt.ylabel('Mean Load')
 plt.legend(title="")
 plt.show()
+
+corr_matrix = df.loc[:,"X1":"Y2"].corr()
+print(corr_matrix)
+
+corr_y1 = corr_matrix["Y1"]["X1":"X8"].abs().sort_values(ascending=False)
+corr_y2 = corr_matrix["Y2"]["X1":"X8"].abs().sort_values(ascending=False)
+
+top3_y1 = corr_y1.head(3)
+top3_y2 = corr_y2.head(3)
+
+print(f"Top 3 features for Y1 : {top3_y1}.to_dict()")
+print(f"Top 3 features for Y2 : {top3_y2}.to_dict()")
+
+plt.figure(figsize=(10, 4))
+
+plt.subplot(1, 2, 1)
+sns.barplot(x=top3_Y1.index, y=top3_Y1.values, palette="Blues_d")
+plt.title("Top 3 Features Correlated with Y1")
+plt.ylabel("Absolute Correlation")
+
+plt.subplot(1, 2, 2)
+sns.barplot(x=top3_Y2.index, y=top3_Y2.values, palette="Reds_d")
+plt.title("Top 3 Features Correlated with Y2")
+plt.ylabel("Absolute Correlation")
+
+plt.tight_layout()
+plt.show()
+
+                                                         

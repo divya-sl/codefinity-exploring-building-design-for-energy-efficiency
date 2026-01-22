@@ -95,6 +95,27 @@ plt.xlabel('Glazing Area (X7)')
 plt.ylabel('Cooling Load (Y2)')
 plt.show()
 
-heatvscool = df.loc[df['X5']==3.5 or df['X5']==7.0]
+subset = df[df['X5'].isin([3.5,7.0])]
 #.groupby('X5')['Y1, Y2'].reset_index()
-print(heatvscool)````
+#print(subset)
+means_by_height = subset.groupby('X5')[['Y1','Y2']].mean().reset_index()
+print(means_by_height)
+
+print({
+    "X5 (height)": means_by_height["X5"].tolist(),
+    "Mean Y1 (heating load)": means_by_height["Y1"].tolist(),
+    "Mean Y2 (cooling load)": means_by_height["Y2"].tolist()
+})
+
+plt.figure(figsize=(8, 5))
+means_melted = means_by_height.melt(id_vars="X5", value_vars=["Y1", "Y2"],
+                                     var_name="Load Type", value_name="Mean Load")
+print(means_melted)
+sns.barplot(data=means_melted, x="X5", y="Mean Load", hue="Load Type", palette="Set2")
+plt.title('Mean Heating and Cooling Loads by Building Height')
+plt.xlabel('Overall Height (X5)')
+plt.ylabel('Mean Load')
+plt.legend(title="")
+plt.show()
+
+````
